@@ -1,0 +1,114 @@
+/* --- PROFESSIONAL LOADING OVERLAY --- */
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #0a1628 0%, #131720 50%, #0d1f35 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    opacity: 1;
+    visibility: visible;
+    overflow: hidden;
+}
+
+#loading-overlay.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+}
+
+/* Professional Logo Animation */
+.loader-logo-main {
+    width: 100px;
+    height: auto;
+    margin-bottom: 2.5rem;
+    animation: corporateFadeIn 1s ease-out;
+    filter: drop-shadow(0 4px 20px rgba(74, 108, 247, 0.3));
+}
+
+/* Professional Progress Bar */
+.road {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    position: relative;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    left: 0;
+}
+
+.road::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, #4A6CF7, transparent);
+    animation: progressFlow 1.5s ease-in-out infinite;
+    border-radius: 3px;
+}
+
+/* Hide vehicle animations - using CSS progress instead */
+.vehicle-container {
+    display: none;
+}
+
+.vehicle-container svg {
+    display: none;
+}
+
+.vehicle-1,
+.vehicle-2,
+.vehicle-3 {
+    display: none;
+}
+
+/* Professional Status Text */
+#loader-text {
+    color: #94a3b8;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    min-height: 20px;
+    transition: opacity 0.3s ease;
+}
+
+/* --- PROFESSIONAL KEYFRAME ANIMATIONS --- */
+@keyframes corporateFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes progressFlow {
+    0% {
+        left: -30%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
